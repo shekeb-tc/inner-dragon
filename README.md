@@ -20,7 +20,7 @@ This is a **review draft**. Search engines are asked not to index it (`noindex`)
 
 - Final show name and subtitle
 - Each host approves their own bio
-- Real show email address (the form uses the planned innerdragonpodcast@gmail.com)
+- Show email: the question form currently sends to QuantumEnergyWork888@gmail.com until a dedicated show address exists
 - Host headshots for the site and thumbnails
 
 Channel art (YouTube banner, profile icon, podcast cover, thumbnail template) is kept with Shekeb and will be added here later.
