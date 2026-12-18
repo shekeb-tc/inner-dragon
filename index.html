@@ -264,14 +264,16 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .brandbar .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brandbar .top p{margin:0}
 .brandbar #fold{min-height:36px;padding:0 12px;border-radius:999px;font-size:13px}
+.brandbar .acts{display:flex;gap:6px;align-items:center}
+.brandbar .fb{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:#1d1d1d;color:#fff;font:600 13px Inter,sans-serif;text-decoration:none;white-space:nowrap}
 .brandbar.min .opts,.brandbar.min small{display:none}
 .brandbar:not(.min) .top{margin-bottom:8px}
 @media(max-width:600px){.brandbar{left:8px;right:8px;bottom:8px}.brandbar .opts{flex-wrap:nowrap}.brandbar .opts button{padding:0 8px 0 4px;font-size:12px;gap:4px}.brandbar .sw{width:28px;height:24px}}
 </style>
 <aside class="brandbar" id="bbar" aria-label="Brand direction preview">
-  <div class="top"><p>Team preview: brand direction</p><button type="button" id="fold" aria-expanded="true">Hide</button></div>
+  <div class="top"><p>Team preview: brand direction</p><span class="acts"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSeab4dIzhwOE0HWIYj8n8XQRmo5L3147SE7vOyGieRRpNwsRw/viewform">Give feedback</a><button type="button" id="fold" aria-expanded="true">Hide</button></span></div>
   <div class="opts" id="opts"></div>
-  <small>Tell us your favorite in the brand questions sheet.</small>
+  <small>Pick your favorite, then tell us in the feedback form.</small>
 </aside>
 
 <script>
