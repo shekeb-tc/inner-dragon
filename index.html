@@ -410,14 +410,14 @@ const hosts = [
    bio:"Sound and energy healer at Blossoming Dreams, offering sound baths, spiritual and astrological clearing, Resonance Repatterning, and animal healing and communication. Her invitation: find a new rhythm and lead with your heart. Beth also hosts monthly sound healing on Zoom and in person.",
    seg:"Brings: sound and energy, when it is called for.",
    links:[["blossomingdreams.com","https://www.blossomingdreams.com"],["YouTube","https://www.youtube.com/@ElizabethHyer"],["Instagram","https://www.instagram.com/elizabethhyer"]]},
-  {name:"Shekeb Ayoubi", photo:"https://www.quantumenergywork.com/assets/img/about.jpg", pos:"43% 76%", role:"The bridge",
+  {name:"Shekeb Ayoubi", photo:"https://www.quantumenergywork.com/assets/img/about.jpg", pos:"14% 50%", zoom:"transform:scale(4);transform-origin:50% 69%", role:"The bridge",
    glyph:'<circle cx="48" cy="48" r="46" fill="var(--d1)"/><path d="M18 64 C28 30 68 30 78 64" stroke="var(--horn)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M14 64 h68 M30 64 v-14 M48 64 v-22 M66 64 v-14" stroke="var(--horn)" stroke-width="4.5" stroke-linecap="round"/>',
    bio:"An engineer turned energy practitioner. Born in Kabul and raised across Poland, Germany and the US, Shekeb studied engineering at Purdue and built a corporate career before Family Constellation work changed his direction. Years of study and travel followed, to Giza, Mount Shasta and Lake Titicaca. He created Soul Clearing & Integration at Quantum Energy Work.",
    seg:"Brings: the bridge between science, soul and everyday life.",
    links:[["quantumenergywork.com","https://www.quantumenergywork.com"],["YouTube","https://www.youtube.com/channel/UCZmE69gXvosBX-LFrn-trPQ"],["Instagram","https://www.instagram.com/QuantumEnergyWork"]]}
 ];
 document.getElementById("hostGrid").innerHTML = hosts.map(h => `
-  <article class="host" data-fb="Host card: ${esc(h.name)}" data-sec="My bio or role name"><span class="medal"><img src="${esc(h.photo)}" alt="${esc(h.name)}" loading="lazy" style="object-position:${h.pos}" onerror="this.parentNode.classList.add('nophoto');this.remove()"><svg viewBox="0 0 96 96" aria-hidden="true">${h.glyph}</svg></span>
+  <article class="host" data-fb="Host card: ${esc(h.name)}" data-sec="My bio or role name"><span class="medal"><img src="${esc(h.photo)}" alt="${esc(h.name)}" loading="lazy" style="object-position:${h.pos};${h.zoom||""}" onerror="this.parentNode.classList.add('nophoto');this.remove()"><svg viewBox="0 0 96 96" aria-hidden="true">${h.glyph}</svg></span>
   <h3>${esc(h.name)}</h3><p class="role">${esc(h.role)}</p><p>${esc(h.bio)}</p><p class="seg">${esc(h.seg)}</p>
   <div class="links">${h.links.map(([t,u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join("")}</div></article>`).join("");
 
