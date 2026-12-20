@@ -423,6 +423,19 @@ const send = async data => {
   for (const [k,v] of Object.entries(data)) if (v) body.append(F[k], v);
   await fetch(FORM, {method:"POST", mode:"no-cors", body});
 };
+const prefill = data => {
+  const q = new URLSearchParams({usp:"pp_url"});
+  for (const [k,v] of Object.entries(data)) if (v) q.append(F[k], v);
+  return FORM.replace("formResponse","viewform") + "?" + q.toString();
+};
+const fallback = (el, data, what) => {
+  const url = prefill(data);
+  try { window.open(url, "_blank", "noopener"); } catch {}
+  el.innerHTML = "";
+  el.append(`This copy can't send ${what} directly. `);
+  const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open the form with it filled in, then press Submit";
+  el.append(a);
+};
 
 const brands = [
   {k:"golden", n:"Golden dragon", c:["#fdf8ee","#e0a63a","#80520c"], feel:"Golden fire, crystal light", font:"Cinzel", bg:"linear-gradient(#fff3d1,#f3d9a0)", ink:"#3b2c17", orb:"#ffffff", d:"#e0a63a"},
@@ -508,11 +521,12 @@ document.getElementById("psend").addEventListener("click", async () => {
   if (!name) { pmsg.textContent = "Add your name so we know who it's from."; pname.focus(); return; }
   store.set("name", name); pmsg.textContent = "Sending...";
   const note = `${react ? react + ": " : ""}${text || "(no comment)"}\n\nPinned on: ${target.fb}\nViewing brand: ${brandName()}`;
+  const data = {name, part: target.sec, note, imp: getImp()};
   try {
-    await send({name, part: target.sec, note, imp: getImp()});
+    await send(data);
     notes.push({fb: target.fb, px: target.px, py: target.py, text: `${react ? react + ": " : ""}${text}`}); store.set("notes", notes);
     count(); placePins(); closePop();
-  } catch { pmsg.textContent = "This copy of the page can't send notes. Open shekeb-tc.github.io/inner-dragon to comment."; }
+  } catch { fallback(pmsg, data, "notes"); }
 });
 
 const rv = document.getElementById("rv");
@@ -575,11 +589,12 @@ document.getElementById("rvSend").addEventListener("click", async () => {
     "Dragon: " + (getDragon() || "no answer")
   ].join("\n");
   const pick = brands.find(b => b.k === vote.pick);
+  const data = {name, brand: pick ? pick.n : "Not sure yet", love: summary, part: "Brand: colors, fonts and the dragon",
+      note: document.getElementById("rvNote").value.trim() || "Brand studio vote", words: [...vote.words, own].filter(Boolean).join(", ")};
   try {
-    await send({name, brand: pick ? pick.n : "Not sure yet", love: summary, part: "Brand: colors, fonts and the dragon",
-      note: document.getElementById("rvNote").value.trim() || "Brand studio vote", words: [...vote.words, own].filter(Boolean).join(", ")});
+    await send(data);
     msg.textContent = "Thank you, your brand vote is in. You can send again any time.";
-  } catch { msg.textContent = "This copy of the page can't send. Open shekeb-tc.github.io/inner-dragon to vote."; }
+  } catch { fallback(msg, data, "your vote"); }
 });
 
 setBrand(brands.some(b => b.k === store.get("brand","golden")) ? store.get("brand","golden") : "golden");
